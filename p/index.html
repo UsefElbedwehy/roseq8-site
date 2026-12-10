@@ -37,7 +37,7 @@
       if (size) document.getElementById("price").textContent = size.price + " د.ك";
       if (p.images && p.images[0]) {
         var img = document.getElementById("photo");
-        img.src = p.images[0].replace("/object/public/", "/render/image/public/") + "?width=900&quality=75";
+        img.src = p.images[0].replace("/object/public/", "/render/image/public/") + "?width=900&resize=contain&quality=75";
         img.hidden = false;
       }
     });
