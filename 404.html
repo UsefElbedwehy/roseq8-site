@@ -7,10 +7,10 @@
 <link rel="icon" href="/assets/favicon.png">
 <script>
   // GitHub Pages has no rewrites: every unknown path lands here.
-  // /p/<id> (product share) and /v/<id> (gift video) load their page in place,
+  // /p/<id> (product share), /v/<id> (gift video) /f/<code> (friend invite) and /i/<id> (invitation) load their page in place,
   // keeping the URL, because those pages read the id from location.pathname.
   (function () {
-    var m = location.pathname.match(/^\/(p|v)\/[^/]+\/?$/);
+    var m = location.pathname.match(/^\/(p|v|f|i|g)\/[^/]+\/?$/);
     if (!m) return;
     document.documentElement.style.visibility = "hidden";
     fetch("/" + m[1] + "/").then(function (r) { return r.text(); }).then(function (html) {

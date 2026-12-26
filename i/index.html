@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>دعوة | ورد الكويت</title>
+<link rel="icon" href="/assets/favicon.png">
+<style>
+  :root { --top:#8E1838; --bottom:#3D0815; --accent:#F4C2CE; --ink:#fff; --soft:#F3D5DC; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "SF Arabic", "Segoe UI", Tahoma, sans-serif; background: #F6F1F2; color: #2D1A20; }
+  main { max-width: 460px; margin: 0 auto; padding: 18px 16px 40px; }
+  .card { position: relative; aspect-ratio: 4/5; border-radius: 18px; overflow: hidden; text-align: center;
+          background: linear-gradient(180deg, var(--top), var(--bottom)); color: var(--ink);
+          box-shadow: 0 14px 34px rgba(0,0,0,.16); display: flex; flex-direction: column; justify-content: center; padding: 12% 11%; }
+  .card::before { content: ""; position: absolute; inset: 4.5%; border: 1.5px solid var(--accent); opacity: .55; border-radius: 12px; pointer-events: none; }
+  .sym { font-size: 30px; line-height: 1; margin-bottom: 8px; }
+  .kicker { color: var(--soft); font-size: 15px; margin: 0 0 6px; }
+  .title { font-size: 30px; font-weight: 800; margin: 0; }
+  .hosts { color: var(--accent); font-size: 26px; font-weight: 800; margin: 6px 0 0; }
+  .orn { color: var(--accent); margin: 10px 0; letter-spacing: 6px; opacity: .8; }
+  .msg { color: var(--soft); font-size: 15px; line-height: 1.8; margin: 0 0 10px; white-space: pre-line; }
+  .row { font-weight: 700; font-size: 15px; margin: 4px 0; }
+  .row span { color: var(--accent); margin-left: 6px; }
+  .brand { position: absolute; bottom: 7%; left: 0; right: 0; color: var(--soft); opacity: .75; font-size: 12px; }
+  .btn { display: block; width: 100%; text-align: center; padding: 15px; border-radius: 999px; font-weight: 700; font-size: 16px;
+         text-decoration: none; border: 0; cursor: pointer; margin-top: 12px; font-family: inherit; }
+  .primary { background: #8E1838; color: #fff; }
+  .outline { background: #fff; color: #8E1838; border: 1.5px solid #E9C7D0; }
+  .box { background: #fff; border-radius: 18px; padding: 18px; margin-top: 18px; border: 1px solid #F1DDE1; }
+  h2 { font-size: 19px; margin: 0 0 12px; }
+  label { display: block; font-size: 13px; color: #6B5A62; margin: 12px 0 6px; font-weight: 600; }
+  input, textarea, select { width: 100%; padding: 13px 14px; border-radius: 12px; border: 1px solid #E8D5DA; font-size: 15px; font-family: inherit; background: #FFFBFC; }
+  .choice { display: flex; gap: 10px; }
+  .choice button { flex: 1; padding: 13px; border-radius: 12px; border: 1.5px solid #E8D5DA; background: #fff; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer; color: #2D1A20; }
+  .choice button.on { border-color: #8E1838; background: #FDEDEE; color: #8E1838; }
+  .done { text-align: center; padding: 10px 0; }
+  .done .big { font-size: 40px; }
+  .muted { color: #8C7A82; font-size: 13px; text-align: center; margin-top: 18px; }
+  .err { color: #B00020; font-size: 13px; margin-top: 8px; display: none; }
+  .gone { text-align: center; padding: 60px 20px; }
+</style>
+</head>
+<body>
+<main id="app"><p class="muted">جاري التحميل…</p></main>
+<script>
+  var API = "https://jczqbwhqqmltkidgypfa.supabase.co/functions/v1/api";
+  var STYLES = {
+    wedding:    { top:"#FBF6EE", bottom:"#EFE2CC", accent:"#A8834A", ink:"#3B2A1A", soft:"#7A6650", kicker:"بكل الحب والسرور ندعوكم لحضور", sym:"💍" },
+    engagement: { top:"#FEF2F4", bottom:"#F6D3DC", accent:"#B4475F", ink:"#4A1626", soft:"#8A5262", kicker:"يسعدنا دعوتكم لمشاركتنا", sym:"💐" },
+    birthday:   { top:"#FFE6EF", bottom:"#E7D8FF", accent:"#C2185B", ink:"#3D1240", soft:"#7A4E80", kicker:"تعالوا نحتفل معاً", sym:"🎈" },
+    graduation: { top:"#1E2A4A", bottom:"#0E1630", accent:"#D9B45A", ink:"#FFFFFF", soft:"#C9D2E8", kicker:"يتشرف بدعوتكم لحضور", sym:"🎓" },
+    newborn:    { top:"#EAF5FF", bottom:"#FCE7F0", accent:"#5B8DB8", ink:"#23384D", soft:"#5E7488", kicker:"بفرحة كبيرة ندعوكم لاستقبال", sym:"⭐" },
+    eid:        { top:"#12473A", bottom:"#07241B", accent:"#D9B45A", ink:"#FFFFFF", soft:"#CFE3DA", kicker:"كل عام وأنتم بخير", sym:"🌙" },
+    general:    { top:"#8E1838", bottom:"#3D0815", accent:"#F4C2CE", ink:"#FFFFFF", soft:"#F3D5DC", kicker:"يسعدنا دعوتكم", sym:"✨" }
+  };
+  var id = (new URLSearchParams(location.search).get("id") || decodeURIComponent(location.pathname.split("/").filter(Boolean).pop() || "")).replace(/[^a-z0-9]/gi, "");
+  if (id === "i" || id === "indexhtml") id = "";
+  var app = document.getElementById("app");
+  function esc(s) { var d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; }
+  function arDate(iso) {
+    if (!iso) return "";
+    var p = iso.split("-"); var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2], 12));
+    try { return d.toLocaleDateString("ar-KW", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC", numberingSystem: "latn" }); }
+    catch (e) { return iso; }
+  }
+  function render(inv) {
+    var s = STYLES[inv.template] || STYLES.general;
+    var root = document.documentElement.style;
+    ["top","bottom","accent","ink","soft"].forEach(function (k) { root.setProperty("--" + k, s[k]); });
+    document.title = inv.title + " | ورد الكويت";
+    var rows = "";
+    if (inv.event_date) rows += '<p class="row"><span>📅</span>' + esc(arDate(inv.event_date)) + "</p>";
+    if (inv.event_time) rows += '<p class="row"><span>🕗</span>' + esc(inv.event_time) + "</p>";
+    if (inv.place) rows += '<p class="row"><span>📍</span>' + esc(inv.place) + "</p>";
+    app.innerHTML =
+      '<div class="card"><div class="sym">' + s.sym + '</div><p class="kicker">' + esc(s.kicker) + '</p>' +
+      '<p class="title">' + esc(inv.title) + "</p>" + (inv.hosts ? '<p class="hosts">' + esc(inv.hosts) + "</p>" : "") +
+      '<div class="orn">— ◆ —</div>' + (inv.message ? '<p class="msg">' + esc(inv.message) + "</p>" : "") + rows +
+      '<div class="brand">ورد الكويت</div></div>' +
+      (inv.map_url ? '<a class="btn outline" target="_blank" rel="noopener" href="' + esc(inv.map_url) + '">📍 الموقع على الخريطة</a>' : "") +
+      '<div class="box" id="rsvp"><h2>هل ستحضر؟</h2>' +
+      '<label for="name">اسمك</label><input id="name" maxlength="60" autocomplete="name" placeholder="اكتب اسمك">' +
+      '<label>ردّك</label><div class="choice"><button type="button" id="yes" class="on">سأحضر</button><button type="button" id="no">أعتذر</button></div>' +
+      '<div id="countWrap"><label for="guests">عدد الأشخاص (معك)</label><select id="guests">' +
+      [1,2,3,4,5,6,7,8,9,10].map(function (n) { return '<option value="' + n + '">' + n + "</option>"; }).join("") + "</select></div>" +
+      '<label for="note">رسالة لأصحاب الدعوة (اختياري)</label><textarea id="note" rows="2" maxlength="300" placeholder="مثال: مبروك مقدماً 💐"></textarea>' +
+      '<button class="btn primary" id="send">إرسال الرد</button><div class="err" id="err"></div></div>' +
+      '<div class="box"><h2>أرسل هدية لأصحاب الدعوة 🎁</h2><p style="margin:0;color:#6B5A62;line-height:1.7">ورد وهدايا وتوصيل خلال 24 ساعة في الكويت من تطبيق ورد الكويت.</p>' +
+      '<a class="btn primary" href="https://apps.apple.com/app/id6784799572">اختر هدية</a></div>' +
+      '<p class="muted">صُممت هذه الدعوة بتطبيق ورد الكويت</p>';
+    var attending = true;
+    var yes = document.getElementById("yes"), no = document.getElementById("no"), wrap = document.getElementById("countWrap");
+    yes.onclick = function () { attending = true; yes.className = "on"; no.className = ""; wrap.style.display = ""; };
+    no.onclick = function () { attending = false; no.className = "on"; yes.className = ""; wrap.style.display = "none"; };
+    document.getElementById("send").onclick = function () {
+      var name = document.getElementById("name").value.trim(), err = document.getElementById("err");
+      if (!name) { err.textContent = "اكتب اسمك أولاً."; err.style.display = "block"; return; }
+      var btn = this; btn.disabled = true; btn.textContent = "جاري الإرسال…"; err.style.display = "none";
+      fetch(API + "/invitations/" + id + "/reply", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: name, attending: attending, guests: +document.getElementById("guests").value,
+                               note: document.getElementById("note").value.trim() }) })
+        .then(function (r) { if (!r.ok) throw r; return r.json(); })
+        .then(function () {
+          document.getElementById("rsvp").innerHTML = '<div class="done"><div class="big">' + (attending ? "🎉" : "💐") + "</div><h2>" +
+            (attending ? "شكراً، وصل ردّك بالحضور" : "شكراً، وصل اعتذارك") + '</h2><p style="color:#6B5A62;margin:0">أبلغنا أصحاب الدعوة بردّك.</p></div>';
+        })
+        .catch(function () { btn.disabled = false; btn.textContent = "إرسال الرد"; err.textContent = "تعذّر الإرسال. حاول مرة أخرى."; err.style.display = "block"; });
+    };
+  }
+  if (!id) { app.innerHTML = '<div class="gone"><h2>الدعوة غير موجودة</h2></div>'; }
+  else {
+    fetch(API + "/invitations/" + id).then(function (r) { return r.ok ? r.json() : null; }).then(function (inv) {
+      if (!inv) { app.innerHTML = '<div class="gone"><div style="font-size:40px">💌</div><h2>هذه الدعوة غير متاحة</h2><p class="muted">ربما حذفها أصحابها. تأكد من الرابط.</p></div>'; return; }
+      render(inv);
+    }, function () { app.innerHTML = '<div class="gone"><h2>تعذّر التحميل</h2><p class="muted">تحقّق من الإنترنت وأعد فتح الرابط.</p></div>'; });
+  }
+</script>
+</body>
+</html>

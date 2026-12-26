@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-itunes-app" content="app-id=6784799572">
+<title>دعوة صداقة | ورد الكويت</title>
+<link rel="icon" href="/assets/favicon.png">
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: -apple-system, "Segoe UI", Tahoma, sans-serif;
+         background: linear-gradient(160deg, #8E1838, #3D0815); color: #fff; text-align: center; padding: 24px; box-sizing: border-box; }
+  main { max-width: 420px; }
+  .logo { font-size: 54px; }
+  h1 { font-size: 24px; margin: 12px 0 8px; }
+  p { color: #F7D3DB; line-height: 1.7; margin: 0 0 22px; }
+  .code { display: inline-block; font: 700 20px ui-monospace, Menlo, monospace; letter-spacing: 3px; background: rgba(255,255,255,.12);
+          padding: 8px 16px; border-radius: 12px; margin-bottom: 22px; direction: ltr; }
+  a.btn { display: block; padding: 15px; border-radius: 999px; text-decoration: none; font-weight: 700; margin-top: 12px; }
+  a.primary { background: #fff; color: #5E0F24; }
+  a.secondary { border: 1px solid rgba(255,255,255,.5); color: #fff; }
+</style>
+</head>
+<body>
+<main>
+  <div class="logo">💐</div>
+  <h1>صديقك يدعوك إلى ورد الكويت</h1>
+  <p>صيروا أصدقاء على التطبيق، وتعرفون مناسبات بعض، وتصلكم تذكيرات قبلها حتى ما تفوتكم هدية.</p>
+  <div class="code" id="code"></div>
+  <a class="btn primary" id="open" href="#">افتح في التطبيق</a>
+  <a class="btn secondary" href="https://apps.apple.com/app/id6784799572">حمّل التطبيق</a>
+</main>
+<script>
+  var code = decodeURIComponent(location.pathname.split("/").filter(Boolean).pop() || "").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+  if (code && code !== "F") {
+    document.getElementById("code").textContent = code;
+    document.getElementById("open").href = "wardkuwait://f/" + code;
+  } else {
+    document.getElementById("code").style.display = "none";
+    document.getElementById("open").href = "wardkuwait://friends";
+  }
+</script>
+</body>
+</html>

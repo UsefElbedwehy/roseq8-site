@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="apple-itunes-app" content="app-id=6784799572">
+<title>وصلتك هدية 💐 | ورد الكويت</title>
+<link rel="icon" href="/assets/favicon.png">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "SF Arabic", "Segoe UI", Tahoma, sans-serif; color: #2D1A20;
+         background: linear-gradient(170deg, #8E1838 0, #5E0F24 340px, #F6F1F2 340px); min-height: 100vh; }
+  main { max-width: 460px; margin: 0 auto; padding: 26px 16px 40px; }
+  .top { text-align: center; color: #fff; margin-bottom: 18px; }
+  .top .big { font-size: 46px; }
+  .top h1 { font-size: 24px; margin: 6px 0 4px; }
+  .top p { margin: 0; color: #F3D5DC; }
+  .card { background: #FFFDFB; border-radius: 20px; padding: 26px 22px; box-shadow: 0 14px 34px rgba(0,0,0,.18); text-align: center; position: relative; }
+  .card::before { content: ""; position: absolute; inset: 10px; border: 1.5px solid #E8C9A0; border-radius: 14px; pointer-events: none; }
+  .to { color: #A8834A; font-weight: 700; font-size: 17px; margin: 0 0 12px; }
+  .msg { font-size: 19px; line-height: 1.9; margin: 0; white-space: pre-line; }
+  .from { color: #7A6650; margin: 16px 0 0; font-weight: 600; }
+  .btn { display: block; width: 100%; text-align: center; padding: 15px; border-radius: 999px; font-weight: 700; font-size: 16px;
+         text-decoration: none; border: 0; cursor: pointer; margin-top: 12px; font-family: inherit; }
+  .primary { background: #8E1838; color: #fff; }
+  .outline { background: #fff; color: #8E1838; border: 1.5px solid #E9C7D0; }
+  .box { background: #fff; border-radius: 18px; padding: 18px; margin-top: 18px; border: 1px solid #F1DDE1; }
+  h2 { font-size: 18px; margin: 0 0 10px; }
+  input, textarea { width: 100%; padding: 13px 14px; border-radius: 12px; border: 1px solid #E8D5DA; font-size: 15px; font-family: inherit; background: #FFFBFC; margin-top: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .chips button { border: 1px solid #E8D5DA; background: #FDEDEE; color: #8E1838; border-radius: 999px; padding: 8px 12px; font-family: inherit; font-size: 13.5px; cursor: pointer; }
+  .muted { color: #8C7A82; font-size: 13px; text-align: center; margin-top: 18px; }
+  .err { color: #B00020; font-size: 13px; margin-top: 8px; display: none; }
+  .gone { text-align: center; padding: 60px 20px; color: #fff; }
+</style>
+</head>
+<body>
+<main id="app"><p class="muted" style="color:#fff">جاري التحميل…</p></main>
+<script>
+  var API = "https://jczqbwhqqmltkidgypfa.supabase.co/functions/v1/api";
+  var token = (new URLSearchParams(location.search).get("t") || decodeURIComponent(location.pathname.split("/").filter(Boolean).pop() || "")).replace(/[^a-z0-9]/gi, "");
+  if (token === "g" || token === "indexhtml") token = "";
+  var app = document.getElementById("app");
+  function esc(s) { var d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; }
+  function render(g) {
+    app.innerHTML =
+      '<div class="top"><div class="big">💐</div><h1>وصلتك هدية</h1><p>' + (g.from ? "من " + esc(g.from) : "من شخص يحبك") + "</p></div>" +
+      '<div class="card">' + (g.to ? '<p class="to">إلى ' + esc(g.to) + "</p>" : "") +
+      '<p class="msg">' + esc(g.message || "كل الحب والتقدير 🌸") + "</p>" + (g.from ? '<p class="from">— ' + esc(g.from) + "</p>" : "") + "</div>" +
+      (g.video_url ? '<a class="btn primary" href="' + esc(g.video_url) + '">▶︎ شاهد فيديو الإهداء</a>' : "") +
+      '<div class="box" id="thanks"><h2>أرسل «شكراً» لصاحب الهدية 💌</h2>' +
+      '<div class="chips"><button type="button">شكراً من القلب 💐</button><button type="button">هديتك أسعدتني 🌸</button><button type="button">ما قصّرت، الله يسعدك ❤️</button></div>' +
+      '<textarea id="msg" rows="2" maxlength="300" placeholder="اكتب رسالتك"></textarea>' +
+      '<input id="name" maxlength="60" placeholder="اسمك (اختياري)" value="' + esc(g.to || "") + '">' +
+      '<button class="btn primary" id="send">إرسال</button><div class="err" id="err"></div></div>' +
+      '<div class="box"><h2>تبي تفرح أحد بهدية؟</h2><p style="margin:0;color:#6B5A62;line-height:1.7">ورد وهدايا وتوصيل خلال 24 ساعة في الكويت.</p>' +
+      '<a class="btn outline" href="https://apps.apple.com/app/id6784799572">حمّل تطبيق ورد الكويت</a></div>' +
+      '<p class="muted">ورد الكويت</p>';
+    Array.prototype.forEach.call(document.querySelectorAll(".chips button"), function (b) {
+      b.onclick = function () { document.getElementById("msg").value = b.textContent; };
+    });
+    document.getElementById("send").onclick = function () {
+      var msg = document.getElementById("msg").value.trim(), err = document.getElementById("err");
+      if (!msg) { err.textContent = "اكتب رسالة الشكر أو اختر واحدة."; err.style.display = "block"; return; }
+      var btn = this; btn.disabled = true; btn.textContent = "جاري الإرسال…"; err.style.display = "none";
+      fetch(API + "/gifts/" + token + "/thanks", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: msg, name: document.getElementById("name").value.trim() }) })
+        .then(function (r) { if (!r.ok) throw r; return r.json(); })
+        .then(function () { document.getElementById("thanks").innerHTML = '<div style="text-align:center"><div style="font-size:40px">💌</div><h2>وصلت رسالتك</h2><p style="color:#6B5A62;margin:0">أبلغنا صاحب الهدية بشكرك.</p></div>'; })
+        .catch(function () { btn.disabled = false; btn.textContent = "إرسال"; err.textContent = "تعذّر الإرسال. حاول مرة أخرى."; err.style.display = "block"; });
+    };
+  }
+  if (!token) { app.innerHTML = '<div class="gone"><h2>الرابط غير صحيح</h2></div>'; }
+  else {
+    fetch(API + "/gifts/" + token).then(function (r) { return r.ok ? r.json() : null; }).then(function (g) {
+      if (!g) { app.innerHTML = '<div class="gone"><div style="font-size:40px">💐</div><h2>هذه الهدية غير متاحة</h2></div>'; return; }
+      render(g);
+    }, function () { app.innerHTML = '<div class="gone"><h2>تعذّر التحميل</h2><p>تحقّق من الإنترنت وأعد فتح الرابط.</p></div>'; });
+  }
+</script>
+</body>
+</html>
