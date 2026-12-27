@@ -32,15 +32,19 @@
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (p) {
       if (!p) return;
-      document.getElementById("name").textContent = (p.name && (p.name.ar || p.name.en)) || "ورد الكويت";
+      var title = (p.name && (p.name.ar || p.name.en)) || "ورد الكويت";
+      document.getElementById("name").textContent = title;
+      window.ZK_REF = { id: id, name: title };
+      if (window.zkLive) window.zkLive.set("web_product", id, title);
       var size = p.sizes && p.sizes[0];
       if (size) document.getElementById("price").textContent = size.price + " د.ك";
       if (p.images && p.images[0]) {
         var img = document.getElementById("photo");
-        img.src = p.images[0].replace("/object/public/", "/render/image/public/") + "?width=900&resize=contain&quality=75";
+        img.src = p.images[0].replace("/object/public/", "/render/image/public/").replace(/^https:\/\/[^/]+/, "https://img.roseq8.com") + "?width=1200&resize=contain&quality=75";
         img.hidden = false;
       }
     });
 </script>
+<script src="/assets/contact.js"></script>
 </body>
 </html>
