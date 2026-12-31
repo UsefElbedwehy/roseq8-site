@@ -5,9 +5,9 @@
   var API = "https://jczqbwhqqmltkidgypfa.supabase.co/functions/v1/api/presence";
   var WA = "96560619588";
   var LINKS = [
-    { name: "إنستغرام", url: "https://www.instagram.com/kw.flowers1", color: "#E1306C",
+    { name: "إنستغرام", url: "https://www.instagram.com/kwflowers24", color: "#E1306C",
       icon: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r=".6" fill="currentColor"/>' },
-    { name: "تيك توك", url: "https://www.tiktok.com/@kw.flowers", color: "#111111",
+    { name: "تيك توك", url: "https://www.tiktok.com/@kwflowers24", color: "#111111",
       icon: '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 2.6 2.4 4.4 5 4.6"/>' },
     { name: "سناب شات", url: "https://snapchat.com/t/RTiHr9j6", color: "#E8C300",
       icon: '<path d="M12 3c3 0 5 2.2 5 5v2.4l1.8-.5c.6 0 .8.8.2 1.1l-2 1c.6 1.8 2 3.1 3.6 3.6-.3.8-1.5 1-2.5 1.1-.2.6-.3 1.2-1 1.2-1 0-1.8-.5-3 0-1 .5-1.4 1.1-2.1 1.1s-1.1-.6-2.1-1.1c-1.2-.5-2 0-3 0-.7 0-.8-.6-1-1.2-1-.1-2.2-.3-2.5-1.1 1.6-.5 3-1.8 3.6-3.6l-2-1c-.6-.3-.4-1.1.2-1.1l1.8.5V8c0-2.8 2-5 5-5z"/>' },
